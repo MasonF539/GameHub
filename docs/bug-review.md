@@ -1399,3 +1399,18 @@ root/nested paths per repository in Git and real Docker exports. Agent guidance
 records no reads of those paths and no automatic fetching/embedding of external
 images. No actual secret contents, permission profiles or application rendering
 settings were read or changed. See `docs/security-boundaries.md` for limits.
+
+
+### November 14: Debt Collector result totals
+
+Confirmed and fixed round net reporting that omitted Debt Collector debt relief
+or reversed penalty debt. Results now distinguish debt cleared/added from actual
+cash movement, including automatic repayment. Payouts and card values are unchanged.
+All 462 Roulette tests and type checks pass; GameHub's local tarball was rebuilt,
+installed and verified. An 18-game stress run covered 38,852 actions and all 87
+card types, including exact settlement net/cash checks against player balances.
+Two further 60-game runs passed 224,564 actions across full-economy and low-cash
+settings with those same invariants. Hub regression checks passed 247 tests plus
+9 SDK tests. Real Edge renderer checks passed desktop, portrait tablet, 390px
+and 360px layouts, Bank and Shop, without document overflow or JavaScript errors.
+These browser checks used stub platform services, not a real phone or live tunnel.
