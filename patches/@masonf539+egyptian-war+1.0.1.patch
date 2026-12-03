@@ -57,7 +57,7 @@ diff --git a/node_modules/@masonf539/egyptian-war/public/style.css b/node_module
 +.egyptian-war-scoreboard[open] { display: flex; }
 +.egyptian-war-scoreboard::backdrop { background: #000a; }
 +.egyptian-war-scoreboard-content { display: flex; flex-direction: column; min-height: 0; width: 100%; max-height: calc(84dvh - 2px); padding: clamp(12px,2vmin,20px); gap: 12px; }
-+.egyptian-war-scoreboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
++.egyptian-war-scoreboard-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid #52616c; }
 +.egyptian-war-scoreboard-heading h3 { margin: 0; font-size: clamp(18px,2.5vmin,24px); }
 +.egyptian-war-scoreboard-actions { display: flex; gap: .5rem; flex-shrink: 0; }
 +#egyptian-war-score-table { min-height: 0; overflow: auto; }
