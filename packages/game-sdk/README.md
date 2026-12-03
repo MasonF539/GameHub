@@ -7,7 +7,8 @@ server source.
 This package is reusable GameHub platform infrastructure, not a playable game.
 It lives under `packages/` and remains owned by the GameHub repository when
 individual games move into their own repositories. Egyptian War and future
-games consume an exact SDK release from the public npm registry.
+games consume a compatible SDK peer dependency from the public npm registry.
+Hosts and development builds pin the exact SDK release they test.
 
 The SDK defines package manifests, authoritative `GameSession` lifecycle
 hooks, viewer-safe state and event envelopes, browser-module platform
@@ -27,7 +28,11 @@ statistics with `GameSessionContext.recordStat`; the platform counts match wins.
 Clients receive scoreboard and host-change platform events. `context.isHost`
 reflects current ownership; update visible host controls on `host-changed`.
 Optional lifecycle disconnection deadlines support local countdown displays.
-These additions are being tested in the current branch and are not yet published.
+SDK 1.1.0 keeps manifest `apiVersion: 1` and the existing required contracts.
+Display preferences, spectator admission, statistics, key hints, audio stop
+handles, and scoreboard toggling are optional additions. Older hosts may omit
+them; games must check optional services before calling them. Platform event
+handlers should ignore event types they do not use.
 
 ## Releasing
 
@@ -35,10 +40,12 @@ The package is configured for public npm publication. From the repository
 root, first update its semantic version and verify the full suite, then run:
 
 ```powershell
-npm publish --workspace @masonf539/game-sdk --tag beta
+npm publish --workspace @masonf539/game-sdk --tag latest
 ```
 
-Use the beta tag for prereleases so the stable npm tag stays unchanged.
+Use `--tag beta` for prereleases so the stable npm tag stays unchanged.
+SDK GitHub releases use `game-sdk-vX.Y.Z` tags in the GameHub repository;
+application releases use `vX.Y.Z`.
 Publishing requires npm access to the `@masonf539` scope. Games declare compatible
 SDK peer ranges, including an explicit prerelease range when testing an SDK beta,
 so the game and host share one installation. Pin the development dependency to

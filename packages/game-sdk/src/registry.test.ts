@@ -258,3 +258,43 @@ test("numeric settings reject defaults and choices the host cannot save", () => 
   }];
   assert.throws(() => validateGamePluginManifest(manifest), GamePluginValidationError);
 });
+
+
+test("scoreboard aggregation and column bounds reject unsupported metadata", () => {
+  const manifest = createManifest();
+  manifest.definition.scoreboard = [{ key: "biggest-win", label: "Biggest win", sort: "desc", aggregate: "max" }];
+  assert.doesNotThrow(() => validateGamePluginManifest(manifest));
+  for (const aggregate of ["average", "MAX"]) {
+    manifest.definition.scoreboard[0]!.aggregate = aggregate as "max";
+    assert.throws(() => validateGamePluginManifest(manifest), GamePluginValidationError);
+  }
+  manifest.definition.scoreboard = Array.from({ length: 9 }, (_, index) => ({ key: `stat-${index}`, label: `Stat ${index}` }));
+  assert.throws(() => validateGamePluginManifest(manifest), /At most eight/);
+  manifest.definition.scoreboard.pop();
+  assert.doesNotThrow(() => validateGamePluginManifest(manifest));
+  manifest.definition.scoreboard[0]!.sort = "sideways" as "asc";
+  assert.throws(() => validateGamePluginManifest(manifest), GamePluginValidationError);
+});
+
+test("display controls reject duplicate keys, empty choices, and empty values", () => {
+  const manifest = createManifest();
+  const option = { key: "tableColor", label: "Table color", defaultValue: "green", choices: [{ value: "green", label: "Green" }] };
+  manifest.definition.displayOptions = [option, { ...option }];
+  assert.throws(() => validateGamePluginManifest(manifest), /invalid display option keys/);
+  manifest.definition.displayOptions = [{ ...option, choices: [] }];
+  assert.throws(() => validateGamePluginManifest(manifest), /invalid display choices/);
+  manifest.definition.displayOptions = [{ ...option, defaultValue: "", choices: [{ value: "", label: "Green" }] }];
+  assert.throws(() => validateGamePluginManifest(manifest), /display value cannot be empty/);
+});
+
+test("all package-relative client assets reject traversal and external paths", () => {
+  for (const badPath of ["../outside.js", "/absolute.js", "https://example.com/client.js", "assets/../../outside.js", "assets\\outside.js"]) {
+    for (const field of ["entryPath", "markupPath", "entryPaths", "stylePaths"] as const) {
+      const manifest = createManifest();
+      if (field === "entryPath") manifest.client = { delivery: "module", entryPath: badPath };
+      else if (field === "markupPath") manifest.client.markupPath = badPath;
+      else manifest.client[field] = [badPath];
+      assert.throws(() => validateGamePluginManifest(manifest), /must be package-relative/, `${field}: ${badPath}`);
+    }
+  }
+});
