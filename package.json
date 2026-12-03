@@ -1,6 +1,6 @@
 {
   "name": "gamehub",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "A self-hosted real-time browser game platform.",
   "main": "dist/server.js",
   "workspaces": [
@@ -28,7 +28,7 @@
   "license": "PolyForm-Noncommercial-1.0.0",
   "type": "commonjs",
   "dependencies": {
-    "@masonf539/egyptian-war": "1.0.1",
+    "@masonf539/egyptian-war": "1.1.0",
     "@masonf539/game-sdk": "1.1.0",
     "@masonf539/loaded-roulette": "file:vendor/masonf539-loaded-roulette-0.1.0.tgz",
     "bootstrap": "^5.3.8",

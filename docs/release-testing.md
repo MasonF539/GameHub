@@ -6,18 +6,20 @@ the [release-testing archive](archive/release-testing-history-2026-10-27-to-2026
 
 ## Current recorded baseline
 
-The latest archived verification checkpoint, completed on 2026-11-14, records:
+The latest [stable-release verification](archive/release-verification-2026-12-03.md),
+completed on 2026-12-03, records:
 
-- GameHub: 247 tests and nine SDK tests passing.
-- Egyptian War: type checks and 99 tests passing.
-- Loaded Roulette: type checks and 462 tests passing, including the corrected
-  Debt Collector net, debt, and cash-change reporting.
-- Game package installation and fresh-consumer verification passing.
-- Desktop and emulated phone browser checks passing without document overflow
-  or JavaScript errors.
+- GameHub 1.2.0: 247 platform tests and 12 SDK tests passing.
+- Game SDK 1.1.0: published artifact and 1.0.1 compatibility review passing.
+- Egyptian War 1.1.0: type checks and 99 tests passing.
+- Loaded Roulette 0.1.0: type checks and 462 tests passing; remains a private bundle.
+- Clean registry installs and fresh-consumer package verification passing,
+  with no active Egyptian War patch and one shared SDK installation.
+- Production Docker build and an eight-player socket smoke test across both games.
 
-These numbers are historical evidence, not substitutes for running the current
-checkout's tests. The release candidate must pass the checks below again.
+Physical-phone performance, audible sound, full-length manual matches and the
+live public tunnel were not repeated in this pass. These results are recorded
+evidence, not substitutes for testing future changes.
 
 ## Automated release gate
 

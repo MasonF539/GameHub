@@ -1,7 +1,7 @@
 # GameHub
 
-Current GameHub application release: **1.1.0**. This branch pins Egyptian War to
-**1.0.1 stable** and the shared SDK to **1.1.0-beta.0**. GameHub 1.0.0 was the
+Current GameHub application release: **1.2.0**. This release pins Egyptian War to
+**1.1.0 stable** and the shared SDK to **1.1.0 stable**. GameHub 1.0.0 was the
 first official application release.
 
 GameHub is a self-hosted, real-time browser game platform. A host creates a room, players join from their browsers, and the host chooses which game to start.
@@ -304,18 +304,20 @@ Opaque windows bypass blur while retaining the saved blur choice. Game-Specific
 Graphics contains each game's existing visual choices and performance options.
 
 
-### Loaded Roulette prototype (development build)
+### Bundled Loaded Roulette preview
 
-The current development branch also includes the private basic Loaded Roulette
-prototype as a locked `vendor/` tarball. It supports 2?12 players, conventional
-single-zero betting (including split/corner/edge targets), click/drag chips,
-custom whole stakes, proportional stacks, timed rounds, and a shared animated
-wheel. Private card inventory and reward drafts start in round 2. A 30-second
-Final Preparations phase supports Profit up, More draws, and Double or nothing.
-Call Bank provides once-per-round loans and repayments with net-balance winner
-checks (net balance is cash minus outstanding debt). A 30-second Shop stage offers seven regular cards plus a discounted deal from
-round 2, with in-shop bank access. Other card effects and late entry remain in
-development.
+GameHub includes Loaded Roulette as a reviewed, locked private `vendor/`
+tarball. It supports 2-12 players, conventional single-zero betting (including
+split, corner, and edge targets), click/drag chips, abbreviated whole-money
+inputs, proportional chip stacks, and a shared animated wheel.
+
+From round 2, players receive private card rewards and move through Shop, Card
+Theft, Public Effects, Betting, and Final Preparations before the spin and
+results. Shops include personal/shared offers, discounts and rerolls; card
+hands include active and passive effects, trades and theft interactions. Call
+Bank provides loans and repayments. Winners are compared using net balance:
+cash minus outstanding debt. Optional late entry and returning-player catch-up
+are supported. Roulette remains a bundled preview rather than a new npm release.
 
 Rebuild/start GameHub normally, then select Loaded Roulette in the lobby. After
 editing the sibling Loaded-Roulette source, run `npm run update:roulette` from

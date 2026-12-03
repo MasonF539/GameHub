@@ -16,8 +16,8 @@ version-specific patch in `patches/`. The install hook applies it to the npm
 package, including in Docker, so normal build/start commands run the changes.
 The independent game repository remains the source for the next package release.
 Remove the patch once the dependency is updated to a release containing the fix.
-Egyptian War 1.0.1 includes the previously patched changes, so no game patch is
-currently required.
+Egyptian War 1.1.0 includes the changes previously carried by the 1.0.1 patch,
+so this release needs no active game patch.
 
 The Docker build runs `npm run verify:packages` after the test suite. That
 check packs the local SDK, reads every enabled game from `gamehub.config.json`,
@@ -144,8 +144,8 @@ or client-reported scores are accepted. Host procedures are described under
 
 GameHub **1.0.0** is the first official application release, distributed through
 GitHub and built with Docker. Its version is independent of the npm package
-versions: this branch uses `@masonf539/game-sdk@1.1.0-beta.0` and
-`@masonf539/egyptian-war@1.0.1`. Updating the application version does not
+versions: this branch uses `@masonf539/game-sdk@1.1.0` and
+`@masonf539/egyptian-war@1.1.0`. Updating the application version does not
 require republishing either npm package unless that package itself changes.
 
 The independently buildable `@masonf539/game-sdk` workspace under
